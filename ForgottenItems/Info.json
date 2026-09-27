@@ -1,0 +1,9 @@
+{
+  "Id": "ForgottenItems",
+  "DisplayName": "Forgotten Items",
+  "Author": "",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.23.0",
+  "AssemblyName": "ForgottenItems.dll",
+  "EntryMethod": "ForgottenItems.Main.Load"
+}

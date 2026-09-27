@@ -1,0 +1,57 @@
+# Предметы, про которые уже известно, что они лежат в файлах игры, но в игре не встречаются.
+# build_items_list.py помечает их в ITEMS.md как «SSS» и перечисляет в конце те, что в список не попали:
+# это проверка правил — такой предмет либо правда добывается (обычно в DLC), либо правило надо чинить.
+#
+# Источник — мод SparsSorcerousSundries (https://github.com/TheSparhawk/SparsSorcerousSundries),
+# который продаёт их как оставшиеся от Kingmaker: GUID из его Items/VendorItemList.txt
+# (без закомментированных строк и типового Estoc +1) и QuiversAnBolts.cs.
+# Самодельные предметы SSS (Prismatic Blade, Lightning Rod, Ring of Evershield, Catskin Leather,
+# Pot of Plenty, Book of Infinite Spells, Quiver of Frost) в файлах игры отсутствуют и сюда не входят.
+#
+# Формат: GUID, затем подпись (английское имя из локализации игры, в скобках — откуда предмет).
+
+05996c33b27ac4849ab3d02b5cb460a2  Opportunist's Boots (SSS)
+f8142664c2c8bd1499e86f729737da70  Forsaken Edge (SSS)
+58c3540ce7375104698bce0f88e4f5d7  Heat of Battle (SSS)
+294c4eb7e8d6f2c41b7696ce5fb28413  Vanquisher (SSS)
+c5690d9f705cb254e83e7ac6e8c852ad  Menace Storm (SSS)
+c3e704d94d4fcd24ca79b1b2a68d388c  Torpor (SSS)
+007d72299a0c85743bccd47fb5ed6bdc  Hunter's Blessing (SSS)
+b3977451f2d9e64498b3208bd78a5394  Perfection (SSS)
+50e7f5c17e327e2438f8878a0af1cc8c  Redeemer (SSS)
+e5b46c4b36c2ca74d8a30f68a93bc77c  Thundering Claw of the Bear God (SSS)
+d1605b9f9a5a74c46a0dde19f01eae40  Serpent Prince (SSS)
+8eac691deaf5ec44bbc972a8e0ddb3c1  Blinding Light (SSS)
+137fc6acf3f645a40a3ec041b472ba86  Planar Hunter (SSS)
+dec4acdd0677f1c4eaf2f5a180dfa4f5  Malice (SSS)
+6500b366ea906a94ab21576e69e79264  Nobleman's Amusement (SSS)
+0a5e909be70d3c841b09a2f175a6e3ce  Lord Protector (SSS)
+e5e63ad98ceb68d45b5a4c011f35857c  Opportunist's Dwarven Waraxe (SSS)
+b7e4ce7020d84754a816242520f153cd  Necromancer's Staff (SSS)
+2139593adc0a51346a2696107c3da78e  Spiked Defender (SSS)
+368792eeddcfcf747bacb15ee0e95a28  Frozen Crescent (SSS)
+65d29ca8c81c124418417bff73f8eaae  Longbow of Cold Moon (SSS)
+2f771b62ffb4bdf45a425ba0a0130217  Longbow of Erastil (SSS)
+4b6fe376ec6af3247805fb9aba2665b3  Staff of the Whispering Souls (SSS)
+436ec3989c26a3442ab12cb055b2b22f  Crimson Counselor (SSS)
+3d4ab4a38a6b41c4a941a23fd6a47143  Will of the Disciple (SSS)
+fa02b3d13a6598c4f97acfbabfe1e01e  Twin Serpents (SSS)
+81310913ee067e14dbb3d35a71f25b14  Solid Strategy (SSS)
+04cfe9660005b05438b9ba46ba85e08d  Sigil of Creation (SSS)
+1d9782b28b47cb64ea5e90e093db087b  Death Crusher's Full Plate (SSS)
+fd54ed3702d98a24283a400bd76c6b03  Assassin's Chainshirt (SSS)
+53e3c078b543f1b4e9c3b1e7dba7e452  Heavenly Vest (SSS)
+4ac204fcd49e8ef4e8065fda2ec47f71  Sage Armor (SSS)
+bb0ed39b655024946b04396b247081ca  Evasive Round Helmet (SSS)
+7188029fda598f749a9dfbf23bec9bdc  Marksman's Headset (SSS)
+d254a9e1b1ebcf44faa326b277c937c5  Amulet of the Dying Wisdom (SSS)
+828561d73332c5846b11ffb4bd6df94d  Charlatan's Locket (SSS)
+a42d83fee9771e349bb885dd702bad96  Clockwork Pendant (SSS)
+fedef0913b7d598478918b81eed9fada  Apprentice Robe (SSS)
+4421a45952e4f2a40a11c1f409fe2e13  Blessed Signet (SSS)
+9811125a437824c41a1b106653de7eda  Ring of Blur (SSS)
+c4e6665dbb126624991d78072ff919aa  Ring of Enhanced Summons (SSS)
+382d36b339d911248bf4da59c258f5dc  Ring of the Beast King (SSS)
+1223ceb45ed647b44a04b44a9312328b  Boots of Elvenkind (SSS)
+877e3efbbc01306458a073efa3ab5b76  Woodland's Aegis (список пользователя)
+25f9b5ef564cbef49a1e54c48e67dfc1  Quiver of Flaming Ammunition (SSS, правит заряды)

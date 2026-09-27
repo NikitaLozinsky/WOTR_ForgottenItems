@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ForgottenItems</AssemblyName>
+    <RootNamespace>ForgottenItems</RootNamespace>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Корень игры берётся из переменной окружения WOTR_PATH -->
+    <WrathManaged>$(WOTR_PATH)\Wrath_Data\Managed</WrathManaged>
+    <ModInstallDir>$(WOTR_PATH)\Mods\$(AssemblyName)</ModInstallDir>
+  </PropertyGroup>
+
+  <!-- Референсные сборки .NET Framework 4.8 — проект собирается без установленного targeting pack -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Сборки игры. Private=false — чтобы они НЕ копировались в папку мода.
+       Если компилятор выдаст CS0012 ("тип определён в сборке, на которую нет ссылки") —
+       просто добавьте названную в ошибке сборку из Wrath_Data\Managed сюда же. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(WrathManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Owlcat.Runtime.Core">
+      <HintPath>$(WrathManaged)\Owlcat.Runtime.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(WrathManaged)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityModManager">
+      <HintPath>$(WrathManaged)\UnityModManager\UnityModManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(WrathManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(WrathManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(WrathManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Info.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Понятная ошибка вместо десятков "сборка не найдена", если переменная не задана -->
+  <Target Name="CheckWotrPath" BeforeTargets="ResolveAssemblyReferences" Condition="'$(WOTR_PATH)' == ''">
+    <Error Text="Переменная окружения WOTR_PATH не задана (должна указывать на корень игры)." />
+  </Target>
+
+  <!-- После сборки копируем dll и Info.json прямо в Mods\ForgottenItems -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(WOTR_PATH)' != ''">
+    <MakeDir Directories="$(ModInstallDir)" />
+    <Copy SourceFiles="$(TargetPath);$(OutDir)Info.json" DestinationFolder="$(ModInstallDir)" />
+  </Target>
+
+</Project>
