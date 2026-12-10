@@ -1,3 +1,5 @@
+using System.Reflection;
+using HarmonyLib;
 using UnityEngine;
 using UnityModManagerNet;
 
@@ -18,6 +20,16 @@ namespace ForgottenItems
             Log = modEntry.Logger;
             _scanner = new Scanner(modEntry.Path);
 
+            try
+            {
+                var harmony = new Harmony(modEntry.Info.Id);
+                harmony.PatchAll(Assembly.GetExecutingAssembly());
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error($"Ошибка при инициализации Harmony: {ex}");
+            }
+
             modEntry.OnGUI = OnGUI;
             // OnUpdate вызывается каждый кадр. Сканер делает работу маленькими порциями,
             // чтобы игра не зависала на минуту целиком, а просто немного подтормаживала.
@@ -29,6 +41,17 @@ namespace ForgottenItems
         {
             var s = _scanner;
 
+            GUILayout.Label("=== Восстановление забытых предметов ===");
+            GUILayout.Label($"Статус: {(ItemRestorer.Enabled ? "Включено" : "Отключено")}. Внедрено в таблицы торговцев: {ItemRestorer.RestoredCount}/{ItemRestorer.Registry.Count}");
+            GUILayout.Space(5);
+            GUILayout.Label("Список активных предметов для восстановления:");
+            foreach (var item in ItemRestorer.Registry)
+            {
+                GUILayout.Label($" • {item.Description}");
+            }
+            GUILayout.Space(10);
+
+            GUILayout.Label("=== Сканер блюпринтов ===");
             GUILayout.Label("Ищет предметы, у которых в блюпринтах не видно способа получения (лут, торговцы, награды).");
             GUILayout.Label("Внимание: лут, расставленный прямо на картах (сундуки в сценах), в блюпринтах не виден — см. README.");
             GUILayout.Space(5);

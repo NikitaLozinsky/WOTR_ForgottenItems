@@ -38,6 +38,10 @@
       <HintPath>$(WrathManaged)\UnityModManager\UnityModManager.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(WrathManaged)\UnityModManager\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>$(WrathManaged)\UnityEngine.dll</HintPath>
       <Private>false</Private>
